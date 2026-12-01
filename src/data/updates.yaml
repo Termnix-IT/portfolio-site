@@ -4,6 +4,30 @@
 # 同じ日付の項目は書いた順に並ぶ。日付は日本時間。href は関連するページへのリンク（任意。外部の URL も可）
 main:
   items:
+    - date: 2026-12-01
+      type: site
+      text: 作成ツール一覧の CIPHER VAULT を v1.5.0 の内容に更新
+      href: /toolbox.html
+    - date: 2026-12-01
+      type: release
+      text: CIPHER VAULT v1.5.0 を公開
+      href: https://github.com/Termnix-IT/CIPHER-VAULT/releases/tag/v1.5.0
+    - date: 2026-11-30
+      type: release
+      text: CIPHER VAULT v1.4.0 を公開
+      href: https://github.com/Termnix-IT/CIPHER-VAULT/releases/tag/v1.4.0
+    - date: 2026-11-26
+      type: release
+      text: CIPHER VAULT v1.3.0 を公開
+      href: https://github.com/Termnix-IT/CIPHER-VAULT/releases/tag/v1.3.0
+    - date: 2026-11-25
+      type: release
+      text: CIPHER VAULT v1.2.0 を公開
+      href: https://github.com/Termnix-IT/CIPHER-VAULT/releases/tag/v1.2.0
+    - date: 2026-11-14
+      type: release
+      text: CIPHER VAULT v1.1.0 を公開
+      href: https://github.com/Termnix-IT/CIPHER-VAULT/releases/tag/v1.1.0
     - date: 2026-11-11
       type: site
       text: 作成ツール一覧の紹介文を、最新版でできることが分かる短い形に書き直し、CIPHER VAULT を v1.0.1、LimitView を v1.0.0 の内容に更新
