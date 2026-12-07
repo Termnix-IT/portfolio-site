@@ -4,6 +4,22 @@
 # 同じ日付の項目は書いた順に並ぶ。日付は日本時間。href は関連するページへのリンク（任意。外部の URL も可）
 main:
   items:
+    - date: 2026-12-08
+      type: site
+      text: 作成ツール一覧の CIPHER VAULT を v1.7.0 の内容に更新
+      href: /toolbox.html
+    - date: 2026-12-08
+      type: site
+      text: 趣味の制作ページの Pirafu2411 Playground の紹介に、3D空間のロビー（試作）を追記
+      href: /hobby.html
+    - date: 2026-12-06
+      type: release
+      text: CIPHER VAULT v1.7.0 を公開
+      href: https://github.com/Termnix-IT/CIPHER-VAULT/releases/tag/v1.7.0
+    - date: 2026-12-04
+      type: release
+      text: CIPHER VAULT v1.6.0 を公開
+      href: https://github.com/Termnix-IT/CIPHER-VAULT/releases/tag/v1.6.0
     - date: 2026-12-01
       type: site
       text: 作成ツール一覧の CIPHER VAULT を v1.5.0 の内容に更新
