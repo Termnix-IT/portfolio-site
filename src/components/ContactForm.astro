@@ -3,7 +3,8 @@
 const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northeast-1.on.aws/';
 ---
 
-<form class="contact-form card" data-contact-form data-endpoint={endpoint} novalidate>
+<!-- 初期化前の送信を無効にし、標準のフォーム送信でも入力値を URL に含めない。 -->
+<form method="post" class="contact-form card" data-contact-form data-endpoint={endpoint} novalidate>
   <!-- ボット対策のおとり欄。人には見えず、値が入っていたら送信しない -->
   <input type="text" name="_gotcha" class="form-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
@@ -35,10 +36,10 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
   </label>
 
   <div class="form-actions">
-    <button class="btn btn--primary btn--lg" type="submit" data-contact-submit>送信する</button>
+    <button class="btn btn--primary btn--lg" type="submit" data-contact-submit disabled>送信する</button>
     <p>送信内容は確認後、必要に応じて返信します。</p>
   </div>
-  <p class="form-status" data-contact-status role="status" aria-live="polite"></p>
+  <p class="form-status" data-contact-status role="status" aria-live="polite">送信には JavaScript が必要です。フォームが使えない場合は上の連絡先をご利用ください。</p>
 </form>
 
 <style>
@@ -117,8 +118,12 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
   }
 
   .form-actions button:disabled {
-    cursor: progress;
+    cursor: not-allowed;
     opacity: 0.7;
+  }
+
+  .form-actions button.is-loading {
+    cursor: progress;
   }
 
   .form-status {
@@ -170,6 +175,8 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
         return;
       }
 
+      if (submitButton?.disabled) return;
+
       const formData = new FormData(contactForm);
       const field = (name: string) => String(formData.get(name) ?? '').trim();
       const payload = {
@@ -192,10 +199,17 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
       try {
         const response = await fetch(endpoint, {
           method: 'POST',
+          referrerPolicy: 'no-referrer',
+          redirect: 'error',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
           signal: AbortSignal.timeout(CONTACT_REQUEST_TIMEOUT_MS),
         });
+
+        if (response.status === 400 || response.status === 413) {
+          renderStatus(status, 'お名前・用件・本文（10〜2,000文字）と返信先の形式をご確認ください。', 'error');
+          return;
+        }
 
         if (!response.ok) {
           throw new Error('Contact form request failed');
@@ -210,6 +224,10 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
         setSubmitting(submitButton, false);
       }
     });
+
+    // preventDefault を登録した後にだけ送信を許可する。
+    if (status) status.textContent = '';
+    setSubmitting(submitButton, false);
   }
 
   function setSubmitting(button: HTMLButtonElement | null, isSubmitting: boolean) {
