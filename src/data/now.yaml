@@ -2,7 +2,7 @@
 # 終わったもの（公開した、資格を取ったなど）はここから消し、updates.yaml に記録として残す。
 # status: making=制作中 / working=取り組み中（既存の環境の改善など） / learning=学習中
 main:
-  asOf: 2026-10-14
+  asOf: 2026-12-30
   items:
     - status: making
       title: ローグライクゲーム
