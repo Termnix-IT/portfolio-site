@@ -85,6 +85,11 @@ const vlans = [
 </figure>
 
 <style>
+  /* 1列に並ぶ幅では横いっぱいに広がり、図の文字が本文より大きくなりすぎるため上限を付ける */
+  figure {
+    max-width: 520px;
+  }
+
   svg {
     display: block;
     width: 100%;
