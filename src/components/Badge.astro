@@ -1,10 +1,11 @@
 ---
-// 状態を表す小さな札。ok=取得済・公開中・完成, warn=学習中・公開準備中, neutral=バージョンなどの補足
+// 状態の表示。色を増やさず点の形で分ける。
+// active=塗りつぶした点（公開中・完成・取得済）、pending=輪の点（学習中・制作中・準備中）、plain=点なし（バージョンなどの補足）
 interface Props {
-  tone?: 'ok' | 'warn' | 'neutral' | 'accent';
+  tone?: 'active' | 'pending' | 'plain';
 }
 
-const { tone = 'neutral' } = Astro.props;
+const { tone = 'plain' } = Astro.props;
 ---
 
 <span class:list={['badge', `badge--${tone}`]}><slot /></span>
@@ -14,35 +15,30 @@ const { tone = 'neutral' } = Astro.props;
     display: inline-flex;
     align-items: center;
     flex: 0 0 auto;
-    padding: 1px 10px;
-    border-radius: 999px;
-    font-size: 12px;
+    gap: 7px;
+    font-size: 13px;
     font-weight: 500;
     line-height: 1.8;
     white-space: nowrap;
-  }
-
-  .badge--ok {
-    background: var(--ok-bg);
-    color: var(--ok-ink);
-  }
-
-  .badge--warn {
-    background: var(--warn-bg);
-    color: var(--warn-ink);
-  }
-
-  .badge--neutral {
-    border: 1px solid var(--line);
-    background: var(--surface);
     color: var(--ink-2);
-    font-family: var(--font-mono);
   }
 
-  .badge--accent {
-    padding: 0 8px;
-    background: var(--accent-tint);
-    color: var(--accent);
-    font-size: 11px;
+  .badge--active::before,
+  .badge--pending::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+  }
+
+  .badge--active::before {
+    background: var(--accent);
+  }
+
+  .badge--plain {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--ink-3);
   }
 </style>

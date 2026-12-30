@@ -2,7 +2,6 @@
 title: Zabbix 監視基盤
 order: 2
 anchor: project-2
-category: monitoring
 status: 運用中
 summary: Raspberry Pi に Zabbix を構築し、ルーター、監視サーバー自身、DMZ の公開サーバの3台を監視しています。常に動いている機器で障害が起きると Discord へ自動で通知し、監視値は API からも取得して確かめています。
 tags: [Zabbix, Raspberry Pi, Linux, Discord, API]

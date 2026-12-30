@@ -2,80 +2,61 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import SectionHeader from '../components/SectionHeader.astro';
+import Section from '../components/Section.astro';
 import TagList from '../components/TagList.astro';
 import Badge from '../components/Badge.astro';
 import ZoomableImage from '../components/ZoomableImage.astro';
 
 const diagrams = (await getCollection('diagrams')).sort((a, b) => a.data.order - b.data.order);
 const entries = await Promise.all(
-  diagrams.map(async (diagram, index) => ({
+  diagrams.map(async (diagram) => ({
     ...diagram.data,
-    number: String(index + 1).padStart(2, '0'),
     Content: (await render(diagram)).Content,
   })),
 );
 ---
 
 <BaseLayout page="diagrams">
-  <PageHero
-    eyebrow="Diagram gallery"
-    lead="個人プロジェクトや学習で作ったシステム構成図をまとめています。機器の配置、通信の経路、通信を制御する箇所を図で整理しています。"
-    tags={['Network', 'Linux', 'Security']}
-  >
-    構築の<mark>設計</mark>を図で残す
+  <PageHero lead="個人プロジェクトや学習で作ったシステム構成図をまとめています。機器の配置、通信の経路、通信を制御する箇所を図で整理しています。">
+    ネットワークとシステムの構成図
   </PageHero>
 
   {
     entries.map((diagram) => (
-      <section class="section diagram" id={diagram.anchor} aria-labelledby={`${diagram.anchor}-title`}>
-        <SectionHeader
-          label={`${diagram.number} · ${diagram.category}`}
-          title={diagram.title}
-          titleId={`${diagram.anchor}-title`}
-        >
-          <Badge tone="ok">{diagram.status}</Badge>
-        </SectionHeader>
+      <Section id={diagram.anchor} title={diagram.title} wide>
+        <Badge slot="aside" tone="active">{diagram.status}</Badge>
+        <ZoomableImage src={diagram.image} alt={diagram.alt} caption={diagram.date} />
         <div class="diagram-text">
+          <TagList tags={diagram.tags} />
           <div class="prose">
             <diagram.Content />
           </div>
-          <TagList tags={diagram.tags} />
         </div>
-        <ZoomableImage src={diagram.image} alt={diagram.alt} caption={diagram.date} />
-      </section>
+      </Section>
     ))
   }
 
-  <section class="upcoming" aria-labelledby="upcoming-title" id="upcoming">
-    <p class="label">Upcoming</p>
-    <h2 id="upcoming-title">今後の追加予定</h2>
-    <p>ネットワーク検証の構成図など、作ったものから順に追加します。</p>
-  </section>
+  <Section id="upcoming" title="今後の追加予定">
+    <p class="upcoming">ネットワーク検証の構成図など、作ったものから順に追加します。</p>
+  </Section>
 </BaseLayout>
 
 <style>
   .diagram-text {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px 56px;
+    margin-top: 28px;
+  }
+
+  @media (max-width: 900px) {
+    .diagram-text {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .upcoming {
-    margin-bottom: var(--section-space);
-    padding: 32px;
-    border: 1px dashed var(--line-strong);
-    border-radius: 20px;
-  }
-
-  .upcoming h2 {
-    margin-bottom: 8px;
-    font-size: 22px;
-  }
-
-  .upcoming p:last-child {
-    font-size: 15px;
     color: var(--ink-2);
   }
 </style>

@@ -1,0 +1,214 @@
+---
+// ホーム冒頭の構成図。自宅のネットワークと監視の経路を、構成図ギャラリーの図から要点だけ抜き出して描いたもの。
+// 実際の構成（src/content/diagrams/on-premises-network.md と Zabbix のプロジェクト）を変えたら、この図も直す。
+// 枠の実線は常に動いているもの、破線は使うときだけ起動するもの。アクセント色の線は監視と通知の経路
+import Icon from './Icon.astro';
+
+const vlans = [
+  { id: '10', name: 'クライアント' },
+  { id: '20', name: 'サーバ', monitor: true },
+  { id: '30', name: 'Wi-Fi・IoT' },
+  { id: '40', name: 'テスト', onDemand: true },
+].map((vlan, index) => ({ ...vlan, x: 1 + index * 108 }));
+---
+
+<figure class="network">
+  <svg viewBox="0 0 422 440" role="img" aria-labelledby="network-title network-desc">
+    <title id="network-title">自宅のネットワークと監視の構成</title>
+    <desc id="network-desc">インターネットからの通信をルーター AX1800 で受け、DMZ に公開サーバを置いています。内部は ER605 を境に VLAN10、20、30、40 へ分け、VLAN20 の Zabbix が ER605 と公開サーバを監視しています。常に動いている機器の障害だけを Discord に通知しています。</desc>
+
+    <rect class="zone" x="1" y="62" width="420" height="104" rx="8"></rect>
+    <text class="zone-label" x="406" y="84" text-anchor="end">DMZ</text>
+
+    <g class="wires">
+      <path pathLength="1" d="M91 32V96"></path>
+      <path pathLength="1" d="M166 122H256"></path>
+      <path pathLength="1" d="M91 148V206"></path>
+      <path pathLength="1" d="M91 258V290"></path>
+      <path pathLength="1" d="M49 290H373"></path>
+      {vlans.map((vlan) => <path pathLength="1" d={`M${vlan.x + 48} 290V316`} />)}
+    </g>
+
+    <g class="wires wires--monitor">
+      <path pathLength="1" d="M182 316V232H166"></path>
+      <path pathLength="1" d="M182 232H331V148"></path>
+      <path pathLength="1" d="M157 378V416H217"></path>
+    </g>
+
+    <text class="name" x="91" y="22" text-anchor="middle">Internet</text>
+    <text class="wire-label" x="211" y="114" text-anchor="middle">ポート転送</text>
+    <text class="wire-label wire-label--monitor" x="257" y="224" text-anchor="middle">監視</text>
+
+    <rect class="node" x="16" y="96" width="150" height="52" rx="6"></rect>
+    <text class="name" x="91" y="118" text-anchor="middle">AX1800</text>
+    <text class="note" x="91" y="137" text-anchor="middle">上位ルーター</text>
+
+    <rect class="node node--on-demand" x="256" y="96" width="150" height="52" rx="6"></rect>
+    <text class="name" x="331" y="118" text-anchor="middle">公開サーバ</text>
+    <text class="note" x="331" y="137" text-anchor="middle">Ubuntu</text>
+
+    <rect class="node" x="16" y="206" width="150" height="52" rx="6"></rect>
+    <text class="name" x="91" y="228" text-anchor="middle">ER605</text>
+    <text class="note" x="91" y="247" text-anchor="middle">VLAN・ACL</text>
+
+    {
+      vlans.map((vlan) => (
+        <g>
+          <rect
+            class:list={['node', { 'node--on-demand': vlan.onDemand, 'node--monitor': vlan.monitor }]}
+            x={vlan.x}
+            y="316"
+            width="96"
+            height="62"
+            rx="6"
+          />
+          <text class:list={['name', { 'name--light': vlan.monitor }]} x={vlan.x + 48} y="342" text-anchor="middle">
+            {vlan.monitor ? 'Zabbix' : `VLAN${vlan.id}`}
+          </text>
+          <text class:list={['note', { 'name--light': vlan.monitor }]} x={vlan.x + 48} y="363" text-anchor="middle">
+            {vlan.monitor ? `VLAN${vlan.id}` : vlan.name}
+          </text>
+        </g>
+      ))
+    }
+
+    <!-- 監視と通知の線の先。枠に隠れないよう最後に描く -->
+    <circle class="end" cx="166" cy="232" r="3.5"></circle>
+    <circle class="end" cx="331" cy="148" r="3.5"></circle>
+    <circle class="end" cx="217" cy="416" r="3.5"></circle>
+    <text class="name" x="230" y="421">Discord に障害を通知</text>
+  </svg>
+  <figcaption>
+    <span>自宅で運用しているネットワークと監視の構成です。破線の枠内は使うときだけ起動するもので、障害通知の対象から外しています。</span>
+    <a href="/diagram.html#diagram-1" class="text-link">詳しい構成図を見る<Icon name="arrow-right" size={16} /></a>
+  </figcaption>
+</figure>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .zone {
+    fill: var(--panel);
+  }
+
+  .zone-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    fill: var(--ink-3);
+  }
+
+  .node {
+    fill: var(--ground);
+    stroke: var(--ink-2);
+    stroke-width: 1.4;
+  }
+
+  .node--on-demand {
+    stroke-dasharray: 5 4;
+  }
+
+  .node--monitor {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+
+  .name {
+    font-size: 15px;
+    font-weight: 500;
+    fill: var(--ink);
+  }
+
+  .note,
+  .wire-label {
+    font-size: 13px;
+    fill: var(--ink-2);
+  }
+
+  /* スマホでは図が縮むので、その分だけ文字を大きくする */
+  @media (max-width: 480px) {
+    .name {
+      font-size: 16px;
+    }
+
+    .note,
+    .wire-label,
+    .zone-label {
+      font-size: 14.5px;
+    }
+  }
+
+  .name--light {
+    fill: #ffffff;
+  }
+
+  .wire-label--monitor {
+    font-weight: 500;
+    fill: var(--accent);
+  }
+
+  .wires path {
+    fill: none;
+    stroke: var(--line-contrast);
+    stroke-width: 1.4;
+  }
+
+  .wires--monitor path {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .end {
+    fill: var(--accent);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-3);
+  }
+
+  figcaption .text-link {
+    font-size: 14px;
+  }
+
+  /* 開いたときに一度だけ、通信の線、監視の線の順に引く */
+  @media (prefers-reduced-motion: no-preference) {
+    .wires path {
+      stroke-dasharray: 1;
+      animation: wire-draw 0.7s ease-out 0.1s backwards;
+    }
+
+    .wires--monitor path {
+      animation-duration: 0.9s;
+      animation-delay: 0.8s;
+    }
+
+    .end,
+    .wire-label--monitor {
+      animation: end-in 0.3s ease-out 1.5s backwards;
+    }
+
+    @keyframes wire-draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+
+    @keyframes end-in {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+</style>

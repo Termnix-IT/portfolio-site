@@ -2,12 +2,11 @@
 title: HashChecker
 order: 2
 anchor: tool-2
-category: hash verification
 summary: ベンダー提供のハッシュ値と対象ファイルを照合するツールです。PowerShell 版に加え、共通仕様を起こして Python / Go / C#/.NET / Rust でも同じ仕様を実装しています。
 tags: [PowerShell, Python, Go, C#/.NET, Rust, GitHub Actions]
 repo: https://github.com/Termnix-IT/HashChecker
 secondaryLink:
-  label: 共通仕様を見る
+  label: 共通仕様
   href: https://github.com/Termnix-IT/HashChecker/blob/main/%E5%85%B1%E9%80%9A%E4%BB%95%E6%A7%98.md
 featured: 4
 ---

@@ -25,7 +25,7 @@ export const pages: Record<PageKey, { title: string; description: string; path: 
   home: {
     title: 'ホーム',
     description:
-      'インフラエンジニア Termnix-IT のプロフィールです。Linux・ネットワーク・Python を中心に、公開・監視・自動化の経験を実務と個人プロジェクトで積み重ねています。',
+      'インフラエンジニア Termnix-IT のプロフィールです。Linux・ネットワーク・Python を中心に、実務と個人プロジェクトの両面で公開・監視・自動化に取り組んでいます。',
     path: '/',
   },
   projects: {
@@ -54,7 +54,7 @@ export const pages: Record<PageKey, { title: string; description: string; path: 
   contact: {
     title: '問い合わせ',
     description:
-      'Qiita・GitHub のコメントや DM、または問い合わせフォームからご連絡ください。技術的な相談や案件のお話も歓迎します。',
+      '問い合わせフォーム、または Qiita のコメントや GitHub の Issue からご連絡ください。技術的な相談や案件のお話も歓迎します。',
     path: '/contact.html',
   },
   hobby: {

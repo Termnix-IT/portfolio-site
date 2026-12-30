@@ -12,49 +12,36 @@ main:
       value: Linux / NW / AWS
       tone: neutral
 
+  # 強み（考え方と経験）と、それを支える技術（tags）を1組にして並べる
   strengths:
-    - index: 01 / Operations
-      title: 安定運用を前提に考える
-      body: Ciscoスイッチ／Infoblox DNSを中心とした行政機関のインフラ基盤の構築・保守で、FW設定変更、障害の切り分け、脆弱性対応を担当してきました。
-    - index: 02 / Build
-      title: 自分でも構築して確かめる
-      body: 自宅にDMZとVLANを分けたオンプレ環境を構築し、Zabbixで監視しながら運用しています。並行して、AWSとTerraformによるIaC環境の構築にも個人で取り組んでいます。
-    - index: 03 / Publish
-      title: 学んだことを公開する
-      body: Hash値照合ツールの自作・公開や、GitHub ActionsでのCI導入など、Python／Shell Scriptによる効率化をQiita・GitHubで発信しています。
+    - title: 安定運用を前提に考える
+      body: 行政機関のインフラ基盤の構築・保守で、CiscoスイッチとInfoblox DNSを中心に、FWの設定変更、障害の切り分け、脆弱性対応を担当してきました。現場では、監視、ログ確認、端末や監視端末の初期対応も経験しています。
+      tags: [Windows Server, Splunk, ログ監視, 障害切り分け]
+    - title: 自分でも構築して確かめる
+      body: 自宅にDMZとVLANを分けたオンプレ環境を構築し、Zabbixで監視しながら運用しています。ゾーン分離とセグメント設計から始め、公開・監視・通信制御までを含めて構成を組み立てています。
+      tags: [Linux, Cisco, AWS, VLAN, DMZ, Zabbix, UFW]
+    - title: 自動化し、学んだことを公開する
+      body: 実務ではPowerShellによる自動化に取り組み、個人ではAWSとTerraformによるIaC環境の構築や、GitHub ActionsでのCI導入を進めています。Hash値照合ツールなどの自作ツールと、Python／Shell Scriptによる効率化の内容は、Qiita・GitHubで公開しています。
+      tags: [PowerShell, Python, Shell Script, Terraform, GitHub Actions]
 
   career:
     - period: 2026.11 - 現在
       current: true
       title: AWSクラウド基盤の運用保守（L2）
-      body: 基盤システムのチケットのうち、L1監視担当の対応範囲を超えるものをL2として担当。参画後はCloudWatch・CloudWatch Logs Insights・DynamoDB・Redshiftを扱った。
+      body: 基盤システムのチケットのうち、L1監視担当の対応範囲を超えるものをL2として担当しています。参画後は、CloudWatch・CloudWatch Logs Insights・DynamoDB・Redshiftを扱ってきました。
       tags: [AWS, New Relic, Backlog, GitHub]
     - period: 2024.10 - 2026.10
       title: 行政機関のインフラ基盤の構築・保守業務
-      body: Ciscoスイッチ／Infoblox DNSを中心にFWポリシー変更・障害対応・脆弱性影響調査を担当。オンプレ(Linux)からAWSへのクラウドシフトにも詳細設計～リリースまで携わる。
+      body: Ciscoスイッチ／Infoblox DNSを中心に、FWポリシーの変更、障害対応、脆弱性の影響調査を担当しました。オンプレ（Linux）からAWSへのクラウドシフトにも、詳細設計からリリースまで携わりました。
       tags: [Cisco, Infoblox, Palo Alto・FortiGate, AWS, Splunk]
     - period: 2023.07 - 2024.09
       title: 医療系ITシステムの運用保守・監視業務
-      body: サーバ／ネットワークの監視、ログ確認、アラート一次対応、医療用端末のセットアップ・設定対応を担当。
+      body: サーバ／ネットワークの監視、ログ確認、アラートの一次対応、医療用端末のセットアップと設定を担当しました。
       tags: [Windows Server, Linux, MySQL, Shell]
     - period: 2021.04 - 2023.06
       title: 通信施工管理業務
-      body: 通信設備工事の工程管理と協力会社調整を担当し、配線工事の進捗管理やNW機器の初期設定・設置補助を実施。
+      body: 通信設備工事の工程管理と協力会社との調整に加え、配線工事の進捗管理やNW機器の初期設定・設置補助も担当しました。
       tags: [Ciscoルータ, NTT装置, Huawei, ONU]
-
-  skills:
-    - title: Infrastructure
-      category: network
-      body: ゾーン分離とセグメント設計から始め、公開・監視・通信制御までを含めた構成を組み立てています。
-      tags: [Linux, Cisco, AWS, VLAN, DMZ, Zabbix, UFW]
-    - title: Automation
-      category: scripting
-      body: 実務でのPowerShellによる自動化に加え、TerraformやGitHub Actionsを使った検証と効率化を個人開発でも進めています。
-      tags: [PowerShell, Python, Terraform, GitHub Actions]
-    - title: Operations
-      category: monitoring
-      body: 現場では、監視、ログ確認、障害の切り分け、端末や監視端末の初期対応などを担当してきました。
-      tags: [Windows Server, Splunk, ログ監視, 障害切り分け]
 
   # state: acquired=取得済, learning=学習中
   certifications:
@@ -64,5 +51,5 @@ main:
       state: acquired
     - name: ITパスポート
       state: acquired
-    - name: AWS SAA Associate
+    - name: AWS Certified Solutions Architect – Associate
       state: learning

@@ -22,7 +22,7 @@ const ogImage = new URL('/static/img/main-icon.png', Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- JS が動く環境でだけ、スクロールで現れる要素を最初に隠しておくための印 -->
+    <!-- JS が動く環境でだけ、狭い画面のメニューを閉じておくなどの表示に切り替えるための印 -->
     <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

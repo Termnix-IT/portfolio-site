@@ -59,7 +59,7 @@ const { current } = Astro.props;
 <style>
   .site-header {
     border-bottom: 1px solid var(--line);
-    background: var(--surface);
+    background: var(--ground);
     view-transition-name: site-header;
   }
 
@@ -119,7 +119,7 @@ const { current } = Astro.props;
 
   .nav-link--cta {
     padding: 8px 16px;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--ink);
     color: #ffffff;
     font-weight: 500;
@@ -127,6 +127,7 @@ const { current } = Astro.props;
 
   .nav-link--cta:hover,
   .nav-link--cta[aria-current='page'] {
+    background: var(--accent);
     color: #ffffff;
   }
 
@@ -141,9 +142,13 @@ const { current } = Astro.props;
     align-items: center;
     justify-content: center;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
+    border-radius: var(--radius-sm);
+    background: var(--ground);
     cursor: pointer;
+  }
+
+  .menu-open {
+    display: inline-flex;
   }
 
   .menu-close {
@@ -172,7 +177,7 @@ const { current } = Astro.props;
     justify-content: space-between;
     padding: 6px 8px 6px 14px;
     border-bottom: 1px solid var(--dark-line);
-    color: var(--dot-neutral);
+    color: var(--dark-ink-2);
   }
 
   .egg-close {
@@ -199,7 +204,7 @@ const { current } = Astro.props;
   }
 
   .egg-body :global(.egg-ok) {
-    color: #5dcaa5;
+    color: var(--dark-ok);
   }
 
   .egg-body :global(a) {
@@ -209,7 +214,7 @@ const { current } = Astro.props;
   }
 
   .egg-body :global(a:hover) {
-    color: #5dcaa5;
+    color: var(--dark-ok);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -225,13 +230,17 @@ const { current } = Astro.props;
     }
   }
 
+  /* メニューの開閉は JS で行うため、JS が動かない環境ではボタンを出さず、最初から開いておく */
   @media (max-width: 720px) {
-    .menu-button {
+    :global(.js) .menu-button {
       display: inline-flex;
     }
 
-    .site-nav {
+    :global(.js) .site-header:not(.is-open) .site-nav {
       display: none;
+    }
+
+    .site-nav {
       flex-basis: 100%;
       padding: 8px 0 16px;
     }
@@ -261,10 +270,6 @@ const { current } = Astro.props;
       margin-top: 8px;
       padding: 10px 16px;
       text-align: center;
-    }
-
-    .site-header.is-open .site-nav {
-      display: block;
     }
 
     .site-header.is-open .menu-open {

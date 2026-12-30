@@ -2,7 +2,6 @@
 title: Pirafu2411 Playground
 order: 1
 anchor: playground
-category: game & tool portal
 tags: [React 19, TypeScript, Vite, three.js, JSON Schema, Vitest, Playwright, Cloudflare Pages]
 site: https://pirafu2411.pages.dev/
 repo: https://github.com/Termnix-IT/pirafu-playground

@@ -2,7 +2,6 @@
 title: LimitView
 order: 4
 anchor: tool-4
-category: ai usage monitor
 summary: Codex と Claude Code を中心に、AI サービスのサブスクリプション利用枠を自動で取得し、5時間枠と週間枠の残り割合をひとつの小さな画面で確認できる Windows 向けアプリです。
 tags: [Tauri v2, Rust, React, TypeScript, Vite]
 repo: https://github.com/Termnix-IT/ai-limit-view

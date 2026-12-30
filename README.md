@@ -18,11 +18,11 @@ https://www.termnix-it.jp/
 
 | URL | 役割 |
 |---|---|
-| `index.html` | ホーム：現在の状況、今の強み、代表作、経歴、スキル、資格、発信 |
+| `index.html` | ホーム：現在の状況、自宅のネットワークと監視の構成図、代表作、経歴、強みとスキル、資格、発信 |
 | `portfolio.html` | 個人プロジェクトの詳細（オンプレネットワーク構築、Zabbix 監視基盤など） |
 | `toolbox.html` | 自作ツールの一覧と詳細 |
 | `diagram.html` | システム構成図ギャラリー |
-| `contact.html` | 連絡チャンネルと問い合わせフォーム |
+| `contact.html` | 問い合わせフォームと Qiita・GitHub への案内 |
 | `news.html` | 今取り組んでいること（Now）と、サイト更新・リリース・活動の記録 |
 | `hobby.html` | 趣味の制作（フッターからのみリンク） |
 
@@ -39,9 +39,9 @@ Portfolio_Web/
 ├─ src/
 │  ├─ pages/          # 7ページ（build で *.html になる）
 │  ├─ layouts/        # <head> とヘッダー・フッターを入れる共通レイアウト
-│  ├─ components/     # ヘッダー、見出し、カード、フォームなどの部品
+│  ├─ components/     # ヘッダー、見出し、一覧、フォームなどの部品
 │  ├─ content/        # tools / projects / diagrams / hobbies の Markdown
-│  ├─ data/           # profile.yaml（経歴・スキル・資格）、site.ts（ナビとページ情報）
+│  ├─ data/           # profile.yaml（経歴・強み・資格）、site.ts（ナビとページ情報）
 │  ├─ assets/         # 最適化して載せる画像
 │  ├─ styles/         # 色・書体などのトークンと共通スタイル
 │  └─ content.config.ts

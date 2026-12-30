@@ -2,7 +2,6 @@
 title: このサイトの構成図
 order: 2
 anchor: diagram-2
-category: aws / ci-cd
 status: 完成
 date: 2026年10月
 tags: [CloudFront, S3, Lambda, SES, GitHub Actions, OIDC, Astro]

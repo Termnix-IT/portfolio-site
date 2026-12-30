@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import avatar from '../assets/main-icon-192.png';
 import { links } from '../data/site';
 import { formatDate, getUpdates, isoDate } from '../data/updates';
@@ -15,11 +16,13 @@ const [latest] = await getUpdates();
       <span class="footer-name">Termnix-IT</span>
       <span>運用経験と個人構築をつなぐ技術プロフィール</span>
     </div>
-    <div class="footer-meta">
+    <div class="footer-links">
       <!-- 趣味の制作は仕事の実績と分けるため、ヘッダーではなくフッターからだけ入る -->
       <a href="/hobby.html">趣味の制作</a>
-      <a href={links.qiita} target="_blank" rel="noopener noreferrer">Qiita</a>
-      <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={links.qiita} target="_blank" rel="noopener noreferrer">Qiita<Icon name="external" size={14} /></a>
+      <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub<Icon name="external" size={14} /></a>
+    </div>
+    <div class="footer-meta">
       {
         latest && (
           <a href="/news.html#log" class="mono">
@@ -36,7 +39,7 @@ const [latest] = await getUpdates();
 <style>
   .site-footer {
     border-top: 1px solid var(--line);
-    background: var(--surface);
+    background: var(--panel);
     font-size: 13px;
     color: var(--ink-3);
   }
@@ -52,6 +55,7 @@ const [latest] = await getUpdates();
   }
 
   .footer-brand,
+  .footer-links,
   .footer-meta {
     display: flex;
     flex-wrap: wrap;
@@ -71,11 +75,35 @@ const [latest] = await getUpdates();
     font-weight: 500;
   }
 
+  .footer-links {
+    gap: 0 20px;
+    margin-left: auto;
+    font-size: 14px;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .footer-links a:hover,
   .footer-meta a:hover {
-    color: var(--ink);
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 760px) {
+    .footer-links {
+      margin-left: 0;
+    }
   }
 
   .footer-meta .mono {
-    font-size: 12px;
+    font-size: 13px;
   }
 </style>

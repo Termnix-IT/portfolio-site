@@ -2,7 +2,8 @@
 // Qiita の最新記事。閲覧時にブラウザから Qiita API を呼び、読み込み中の帯を取得結果か失敗の表示で置き換える
 ---
 
-<ul class="qiita-list" data-qiita-list aria-busy="true">
+<ul class="qiita-list" data-qiita-list>
+  <li class="qiita-status qiita-nojs">最新記事の表示には JavaScript が必要です。記事は Qiita のプロフィールからご覧ください。</li>
   <li class="sr-only">記事を読み込み中</li>
   <li class="qiita-skeleton" aria-hidden="true"></li>
   <li class="qiita-skeleton" aria-hidden="true"></li>
@@ -32,12 +33,19 @@
   .qiita-list :global(.qiita-arrow) {
     flex: 0 0 auto;
     padding-top: 5px;
-    color: var(--dot-neutral);
+    color: var(--accent);
   }
 
   .qiita-list :global(.qiita-status) {
     padding: 14px 0;
     color: var(--ink-3);
+  }
+
+  /* JS が動くときは読み込み中の帯を、動かないときは案内の文を見せる */
+  :global(.js) .qiita-nojs,
+  :global(html:not(.js)) .qiita-skeleton,
+  :global(html:not(.js)) .sr-only {
+    display: none;
   }
 
   .qiita-skeleton {
@@ -71,6 +79,7 @@
   }
 
   async function loadQiitaArticles(target: HTMLUListElement) {
+    target.setAttribute('aria-busy', 'true');
     try {
       const response = await fetch(QIITA_API_URL, { signal: AbortSignal.timeout(QIITA_REQUEST_TIMEOUT_MS) });
       if (!response.ok) {

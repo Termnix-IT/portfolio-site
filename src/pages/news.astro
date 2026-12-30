@@ -2,7 +2,7 @@
 // News：上に「Now（今取り組んでいること）」、下にサイト更新・リリース・活動・学習の記録を月ごとに並べる
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import SectionHeader from '../components/SectionHeader.astro';
+import Section from '../components/Section.astro';
 import Badge from '../components/Badge.astro';
 import Icon from '../components/Icon.astro';
 import { pages } from '../data/site';
@@ -15,18 +15,10 @@ import {
   isoDate,
   newsTypeLabels,
   nowStatusLabels,
-  type NewsType,
 } from '../data/updates';
 
 const now = await getNow();
 const updates = await getUpdates();
-
-const typeTone: Record<NewsType, 'accent' | 'ok' | 'warn' | 'neutral'> = {
-  release: 'accent',
-  activity: 'ok',
-  learning: 'warn',
-  site: 'neutral',
-};
 
 // 月ごとにまとめる（新しい月から）
 const months: { label: string; items: typeof updates }[] = [];
@@ -42,42 +34,39 @@ for (const update of updates) {
 ---
 
 <BaseLayout page="news">
-  <PageHero eyebrow="News" lead={pages.news.description}>
-    最近の<mark>活動</mark>と更新
-  </PageHero>
+  <PageHero lead={pages.news.description}>最近の活動と更新</PageHero>
 
-  <section class="section" aria-labelledby="now-title" id="now">
-    <SectionHeader label="Now" title="今取り組んでいること" titleId="now-title">
-      <p class="as-of mono">
-        <time datetime={isoDate(now.asOf)}>{formatDate(now.asOf)}</time> 時点
-      </p>
-    </SectionHeader>
-    <ul class="now">
+  <Section id="now" title="今取り組んでいること">
+    <p slot="aside" class="as-of">
+      <time datetime={isoDate(now.asOf)}>{formatDate(now.asOf)}</time> 時点
+    </p>
+    <ul class="rows now">
       {
         now.items.map((item) => (
-          <li class="card now-item">
-            <Badge tone={item.status === 'learning' ? 'warn' : 'ok'}>{nowStatusLabels[item.status]}</Badge>
-            <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+          <li>
+            <div class="now-head">
+              <h3>{item.href ? <a href={item.href}>{item.title}<Icon name="arrow-right" size={18} /></a> : item.title}</h3>
+              <Badge tone="pending">{nowStatusLabels[item.status]}</Badge>
+            </div>
             <p>{item.text}</p>
           </li>
         ))
       }
     </ul>
-  </section>
+  </Section>
 
-  <section class="section" aria-labelledby="log-title" id="log">
-    <SectionHeader label="Log" title="更新と活動の記録" titleId="log-title" />
+  <Section id="log" title="更新と活動の記録">
     {
       months.map((month) => (
         <section class="month" aria-label={month.label}>
-          <h3 class="month-title mono">{month.label}</h3>
-          <ol class="log">
+          <h3 class="month-title">{month.label}</h3>
+          <ol>
             {month.items.map((update) => (
               <li>
                 <time class="mono" datetime={isoDate(update.date)}>
                   {formatDate(update.date)}
                 </time>
-                <Badge tone={typeTone[update.type]}>{newsTypeLabels[update.type]}</Badge>
+                <span class="log-type">{newsTypeLabels[update.type]}</span>
                 {update.href ? (
                   isExternal(update.href) ? (
                     <a href={update.href} target="_blank" rel="noopener noreferrer">
@@ -85,7 +74,10 @@ for (const update of updates) {
                       <Icon name="external" size={14} />
                     </a>
                   ) : (
-                    <a href={update.href}>{update.text}</a>
+                    <a href={update.href}>
+                      {update.text}
+                      <Icon name="arrow-right" size={14} />
+                    </a>
                   )
                 ) : (
                   <span>{update.text}</span>
@@ -96,93 +88,96 @@ for (const update of updates) {
         </section>
       ))
     }
-  </section>
+  </Section>
 </BaseLayout>
 
 <style>
   .as-of {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ink-3);
   }
 
-  .now {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 16px;
+  .now li {
+    padding: 20px 0;
   }
 
-  .now-item {
+  .now li:first-child {
+    padding-top: 0;
+  }
+
+  .now li:last-child {
+    padding-bottom: 0;
+  }
+
+  .now-head {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 24px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+    margin-bottom: 4px;
   }
 
-  .now-item h3 {
-    font-size: 19px;
+  .now h3 {
+    font-size: 18px;
     line-height: 1.5;
   }
 
-  .now-item p {
+  /* リンクは、ホームの一覧と同じく矢印で示し、下線は乗せたときだけ付ける */
+  .now h3 a:hover,
+  .month a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 5px;
+  }
+
+  .now h3 a :global(svg),
+  .month a :global(svg) {
+    display: inline;
+    margin-left: 6px;
+    vertical-align: -2px;
+    color: var(--accent);
+  }
+
+  .now p {
     font-size: 15px;
     color: var(--ink-2);
   }
 
   .month + .month {
-    margin-top: 40px;
+    margin-top: 36px;
   }
 
   .month-title {
-    margin-bottom: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--accent);
+    margin-bottom: 6px;
+    font-size: 17px;
+    line-height: 1.5;
   }
 
-  .log li {
-    display: flex;
-    flex-wrap: wrap;
+  .month li {
+    display: grid;
+    grid-template-columns: 92px 68px minmax(0, 1fr);
     align-items: baseline;
-    gap: 4px 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
+    gap: 2px 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
     font-size: 15px;
+    line-height: 1.7;
   }
 
-  .log time {
-    flex: 0 0 96px;
+  .month time,
+  .log-type {
     font-size: 13px;
     color: var(--ink-3);
   }
 
-  .log li > :global(.badge) {
-    flex: 0 0 auto;
-    min-width: 76px;
-    justify-content: center;
-  }
+  @media (max-width: 560px) {
+    .month li {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
 
-  .log a,
-  .log span:last-child {
-    flex: 1 1 260px;
-    min-width: 0;
-  }
-
-  .log a {
-    text-decoration: underline;
-    text-decoration-color: var(--line-strong);
-    text-underline-offset: 4px;
-  }
-
-  .log a:hover {
-    color: var(--accent);
-    text-decoration-color: currentColor;
-  }
-
-  .log a :global(svg) {
-    display: inline;
-    margin-left: 4px;
-    vertical-align: -2px;
-    color: var(--ink-3);
+    .month li > :last-child {
+      grid-column: 1 / -1;
+    }
   }
 </style>

@@ -2,7 +2,6 @@
 title: oterm
 order: 5
 anchor: tool-5
-category: terminal multiplexer
 summary: タブと分割ペインを扱える Rust 製のターミナルソフトです。自然言語で入力すると AI がコマンドを提案し、内容を確認してから実行できます。
 tags: [Rust, ratatui, portable-pty, Claude API, Ollama, GitHub Actions]
 repo: https://github.com/Termnix-IT/oterm

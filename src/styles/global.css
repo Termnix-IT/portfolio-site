@@ -1,36 +1,37 @@
 /* サイト全体のトークンと基本スタイル。部品固有のスタイルは各コンポーネントの <style> に書く */
 
 :root {
-  --ground: #f6f7f9;
-  --surface: #ffffff;
-  --ink: #0b1220;
-  --ink-body: #344054;
-  --ink-2: #475467;
-  --ink-3: #667085;
-  --line: #e4e7ec;
-  --line-strong: #d0d5dd;
+  --ground: #ffffff;
+  --panel: #f4f7f8;
+  --ink: #0c1a20;
+  --ink-body: #31424a;
+  --ink-2: #485a62;
+  --ink-3: #5c6d75;
+  --line: #dde5e8;
+  --line-strong: #b7c4c9;
+  /* 入力欄の枠と図の線。見分ける必要があるため、白地で 3:1 以上のコントラストを保つ */
+  --line-contrast: #7a8a91;
   --accent: #0e7490;
-  --accent-tint: rgb(14 116 144 / 0.1);
-  --accent-mark: rgb(14 116 144 / 0.2);
-  --dot-live: #12b76a;
-  --dot-neutral: #98a2b3;
-  --ok-bg: #ecfdf3;
-  --ok-ink: #067647;
-  --warn-bg: #fffaeb;
-  --warn-ink: #b54708;
-  --dark: #0b1220;
-  --dark-ink: #d0d5dd;
-  --dark-line: #344054;
+  --accent-tint: rgb(14 116 144 / 0.12);
+  --alert: #b42318;
+  --dark: #0c1a20;
+  --dark-ink: #d3dde1;
+  --dark-ink-2: #93a4ab;
+  --dark-line: #33464e;
+  --dark-link: #7cc7dc;
+  --dark-ok: #5dcaa5;
 
   --font-sans: 'IBM Plex Sans JP', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* 等幅書体は日本語を含まないため、日本語は本文と同じ書体で表示する */
+  --font-mono: 'JetBrains Mono', 'IBM Plex Sans JP', ui-monospace, monospace;
 
   --radius-sm: 6px;
-  --radius: 12px;
-  --radius-lg: 16px;
-  --container: 1080px;
+  --radius: 8px;
+  --container: 1168px;
   --gutter: 24px;
-  --section-space: clamp(56px, 8vw, 88px);
+  /* 左の見出し列の幅。「オンプレネットワーク構築」が1行に収まる */
+  --rail: 280px;
+  --section-space: clamp(48px, 6vw, 80px);
 }
 
 *,
@@ -111,19 +112,38 @@ textarea {
 
 .section {
   padding: var(--section-space) 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* 左に見出し、右に内容を置く2列。ホームの各セクションと、プロジェクト・ツールの詳細で共通に使う */
+.split {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  gap: 24px 56px;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 罫線で区切る一覧。カードで囲まず、行の間の線だけで分ける */
+.rows > * {
   border-top: 1px solid var(--line);
 }
 
-.label {
-  margin-bottom: 8px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  color: var(--accent);
+.rows > :first-child {
+  border-top: none;
 }
 
-.mono {
+.mono,
+code {
   font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.9em;
 }
 
 .prose {
@@ -135,10 +155,38 @@ textarea {
   margin-top: 1.2em;
 }
 
-.prose h3 {
-  margin: 2em 0 0.6em;
-  font-size: 18px;
-  line-height: 1.5;
+.prose ul {
+  margin: 1.2em 0;
+}
+
+.prose li {
+  position: relative;
+  padding-left: 1.2em;
+}
+
+.prose li + li {
+  margin-top: 0.5em;
+}
+
+.prose li::before {
+  content: '';
+  position: absolute;
+  top: 0.9em;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--ink-3);
+}
+
+.prose strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .btn-row {
@@ -154,8 +202,8 @@ textarea {
   min-height: 44px;
   padding: 0 18px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border-radius: var(--radius-sm);
+  background: var(--ground);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
@@ -173,8 +221,8 @@ textarea {
 }
 
 .btn--primary:hover {
-  border-color: #1d2939;
-  background: #1d2939;
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .btn--lg {
@@ -184,7 +232,11 @@ textarea {
 }
 
 .text-link {
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--accent);
 }
@@ -194,12 +246,6 @@ textarea {
   text-underline-offset: 4px;
 }
 
-.card {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -207,6 +253,12 @@ textarea {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 20px;
+  }
 }
 
 /* ページ遷移はブラウザ標準の View Transitions で、対応ブラウザだけ軽くフェードさせる */

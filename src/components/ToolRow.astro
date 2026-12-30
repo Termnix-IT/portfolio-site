@@ -1,0 +1,106 @@
+---
+// ツール1件の行。ホームの「代表作」とツール一覧の目次で使い、行全体が詳細へのリンクになる
+import Icon from './Icon.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  body: string;
+  tags?: string[];
+  release?: string;
+  /** 同じページ内の詳細へ移るときは down */
+  direction?: 'right' | 'down';
+  /** ツール一覧の目次では、詳細の見出しと重複しないよう見出しにしない */
+  as?: 'h3' | 'span';
+}
+
+const { href, title, body, tags, release, direction = 'right', as: Title = 'h3' } = Astro.props;
+---
+
+<li>
+  <a href={href} class="tool">
+    <div class="tool-name">
+      <Title class="tool-title">{title}</Title>
+      {release && <span class="tool-release mono">{release}</span>}
+    </div>
+    <div class="tool-text">
+      <p class="tool-body">{body}</p>
+      {tags && <TagList tags={tags} />}
+    </div>
+    <Icon name={direction === 'down' ? 'arrow-down' : 'arrow-right'} size={20} />
+  </a>
+</li>
+
+<style>
+  .tool {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr) auto;
+    gap: 6px 56px;
+    padding: 22px 0;
+  }
+
+  .tool-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-self: start;
+    gap: 2px 12px;
+  }
+
+  .tool-title {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .tool-release {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .tool-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 44em;
+  }
+
+  .tool-body {
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  .tool > :global(svg) {
+    margin-top: 4px;
+    color: var(--accent);
+    transition: transform 0.15s ease;
+  }
+
+  .tool:hover .tool-title,
+  .tool:focus-visible .tool-title {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tool:hover > :global(svg),
+    .tool:focus-visible > :global(svg) {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .tool {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 20px;
+    }
+
+    .tool-text {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+</style>

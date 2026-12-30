@@ -1,14 +1,14 @@
 ---
+// 使用技術などの一覧。押せる札に見えないよう枠を付けず、カンマで区切った小さな文字で並べる
 interface Props {
   tags: string[];
   label?: string;
-  tone?: 'light' | 'dark';
 }
 
-const { tags, label = '使用技術', tone = 'light' } = Astro.props;
+const { tags, label = '使用技術' } = Astro.props;
 ---
 
-<ul class:list={['tags', `tags--${tone}`]} aria-label={label}>
+<ul class="tags" aria-label={label}>
   {tags.map((tag) => <li>{tag}</li>)}
 </ul>
 
@@ -16,23 +16,16 @@ const { tags, label = '使用技術', tone = 'light' } = Astro.props;
   .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    align-items: baseline;
+    gap: 0 10px;
     font-family: var(--font-mono);
-    font-size: 12px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-3);
   }
 
-  .tags li {
-    padding: 2px 8px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--ink-2);
-  }
-
-  .tags--dark li {
-    border-color: var(--dark-line);
-    background: transparent;
-    color: var(--dark-ink);
+  .tags li:not(:last-child)::after {
+    content: ',';
+    content: ',' / '';
   }
 </style>

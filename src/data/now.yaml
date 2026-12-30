@@ -12,5 +12,5 @@ main:
       text: 自宅の Zabbix の管理画面と API は自宅内だけで使い、公開サーバとはセグメントを分けています。ただ、接続がまだ HTTP なので、HTTPS 化に取り組んでいます。
       href: /portfolio.html#project-2
     - status: learning
-      title: AWS SAA Associate
+      title: AWS Solutions Architect – Associate
       text: AWS 認定資格 Solutions Architect – Associate の取得に向けて学習中です。

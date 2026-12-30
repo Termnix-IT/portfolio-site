@@ -10,9 +10,8 @@ import Icon from '../components/Icon.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const entries = await Promise.all(
-  projects.map(async (project, index) => ({
+  projects.map(async (project) => ({
     ...project.data,
-    number: String(index + 1).padStart(2, '0'),
     Content: (await render(project)).Content,
   })),
 );
@@ -20,43 +19,27 @@ const entries = await Promise.all(
 
 <BaseLayout page="projects">
   <PageHero
-    eyebrow="Portfolio"
     lead="オンプレネットワークの設計や監視基盤の整備など、個人で構築・検証したプロジェクトをまとめています。構成図や関連する記事もあわせて載せています。"
-    tags={['Linux', 'Network', 'Monitoring', 'Python', 'Security']}
   >
-    個人で<mark>構築・検証</mark>したプロジェクトの記録
+    個人で構築・検証したプロジェクトの記録
   </PageHero>
 
   {
     entries.map((project) => (
-      <DetailArticle id={project.anchor} label={`${project.number} · ${project.category}`} title={project.title}>
+      <DetailArticle id={project.anchor} title={project.title}>
         <Fragment slot="meta">
-          <p>
-            <Badge tone="ok">{project.status}</Badge>
-          </p>
+          <Badge tone="active">{project.status}</Badge>
           <TagList tags={project.tags} />
         </Fragment>
         <div class="prose">
           <project.Content />
         </div>
-        <ul class="publications" aria-label="関連する公開物">
-          {project.publications.map((item) => (
-            <li class="card publication">
-              <span class="publication-head">
-                {item.href ? (
-                  <a class="publication-label publication-link" href={item.href} target="_blank" rel="noopener noreferrer">
-                    {item.label}
-                    <Icon name="external" size={14} />
-                  </a>
-                ) : (
-                  <span class="publication-label">{item.label}</span>
-                )}
-                <Badge tone={item.href ? 'ok' : 'warn'}>{item.status}</Badge>
-              </span>
-              <span class="publication-text">{item.description}</span>
-            </li>
-          ))}
-        </ul>
+        {project.diagram && (
+          <div>
+            <h3 class="figure-title">構成図</h3>
+            <ZoomableImage src={project.diagram.image} alt={project.diagram.alt} />
+          </div>
+        )}
         {project.screenshots && (
           <div class="figures">
             <h3 class="figure-title">画面</h3>
@@ -65,40 +48,49 @@ const entries = await Promise.all(
             ))}
           </div>
         )}
-        {project.diagram && (
-          <div>
-            <h3 class="figure-title">構成図</h3>
-            <ZoomableImage src={project.diagram.image} alt={project.diagram.alt} />
-          </div>
-        )}
+        <div>
+          <h3 class="figure-title">関連する記事とリポジトリ</h3>
+          <ul class="publications">
+            {project.publications.map((item) => (
+              <li>
+                {item.href ? (
+                  <a class="publication-label publication-link" href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.label}
+                    <Icon name="external" size={14} />
+                  </a>
+                ) : (
+                  <span class="publication-label publication-label--pending">{item.label}</span>
+                )}
+                <span class="publication-text">{item.description}</span>
+                <Badge tone={item.href ? 'active' : 'pending'}>{item.status}</Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
       </DetailArticle>
     ))
   }
 </BaseLayout>
 
 <style>
-  .publications {
+  .publications li {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: 12px;
-  }
-
-  .publication {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 18px 20px;
-  }
-
-  .publication-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    grid-template-columns: 176px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 2px 20px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
   }
 
   .publication-label {
-    font-weight: 700;
+    font-weight: 500;
+  }
+
+  /* まだ公開していないものは、押せる項目と見分けられるよう薄くする */
+  .publication-label--pending {
+    font-weight: 400;
+    color: var(--ink-3);
   }
 
   .publication-link {
@@ -106,16 +98,23 @@ const entries = await Promise.all(
     align-items: center;
     gap: 4px;
     color: var(--accent);
-  }
-
-  .publication-link:hover,
-  .publication-link:focus-visible {
     text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .publication-text {
-    font-size: 14px;
     color: var(--ink-2);
+  }
+
+  @media (max-width: 760px) {
+    .publications li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .publication-text {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
   }
 
   /* 画像どうしの間を、題名と1枚目の間より広くあける */
@@ -131,6 +130,7 @@ const entries = await Promise.all(
 
   .figure-title {
     margin-bottom: 12px;
-    font-size: 18px;
+    font-size: 17px;
+    line-height: 1.5;
   }
 </style>

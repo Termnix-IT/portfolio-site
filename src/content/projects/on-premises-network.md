@@ -2,7 +2,6 @@
 title: オンプレネットワーク構築
 order: 1
 anchor: project-1
-category: on-premises
 status: 完成
 summary: 上位ルータの配下に DMZ を切って外部公開ホストを隔離し、内部は ER605 で VLAN10/20/30/40 に分けて、ゾーン間の通信を ACL で制御しています。このサイトの配信を自宅の Flask + Nginx から AWS へ移したあと、オンプレは公開サーバの運用と検証の基盤として設計し直しました。
 tags: [Linux, DMZ, VLAN, ACL, UFW, ポートフォワーディング]

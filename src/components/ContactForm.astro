@@ -4,42 +4,48 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
 ---
 
 <!-- 初期化前の送信を無効にし、標準のフォーム送信でも入力値を URL に含めない。 -->
-<form method="post" class="contact-form card" data-contact-form data-endpoint={endpoint} novalidate>
+<form method="post" class="contact-form" data-contact-form data-endpoint={endpoint} novalidate>
   <!-- ボット対策のおとり欄。人には見えず、値が入っていたら送信しない -->
   <input type="text" name="_gotcha" class="form-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
+  <p class="form-guide">「任意」と書かれた項目以外は、すべて入力してください。</p>
+
   <div class="form-grid">
-    <label class="form-field">
-      <span>お名前</span>
-      <input type="text" name="name" autocomplete="name" maxlength="80" required />
-    </label>
-    <label class="form-field">
-      <span>返信先メールアドレス<span class="optional">（任意）</span></span>
-      <input type="email" name="email" autocomplete="email" maxlength="120" />
-    </label>
+    <div class="form-field">
+      <label for="contact-name">お名前</label>
+      <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="80" required aria-describedby="contact-name-error" />
+      <p class="field-error" id="contact-name-error">お名前を入力してください。</p>
+    </div>
+    <div class="form-field">
+      <label for="contact-email">返信先メールアドレス<span class="optional">（任意）</span></label>
+      <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="120" aria-describedby="contact-email-error" />
+      <p class="field-error" id="contact-email-error">メールアドレスの形式を確認してください。</p>
+    </div>
   </div>
 
-  <label class="form-field">
-    <span>用件</span>
-    <select name="topic" required>
+  <div class="form-field">
+    <label for="contact-topic">用件</label>
+    <select id="contact-topic" name="topic" required aria-describedby="contact-topic-error">
       <option value="">選択してください</option>
       <option value="technical-question">技術的な相談</option>
       <option value="project-inquiry">案件・協業の相談</option>
       <option value="portfolio-feedback">ポートフォリオへのフィードバック</option>
       <option value="other">その他</option>
     </select>
-  </label>
+    <p class="field-error" id="contact-topic-error">用件を選択してください。</p>
+  </div>
 
-  <label class="form-field">
-    <span>メッセージ</span>
-    <textarea name="message" rows="7" minlength="10" maxlength="2000" required></textarea>
-  </label>
+  <div class="form-field">
+    <label for="contact-message">メッセージ</label>
+    <textarea id="contact-message" name="message" rows="7" minlength="10" maxlength="2000" required aria-describedby="contact-message-error"></textarea>
+    <p class="field-error" id="contact-message-error">メッセージは10文字以上で入力してください。</p>
+  </div>
 
   <div class="form-actions">
     <button class="btn btn--primary btn--lg" type="submit" data-contact-submit disabled>送信する</button>
     <p>送信内容は確認後、必要に応じて返信します。</p>
   </div>
-  <p class="form-status" data-contact-status role="status" aria-live="polite">送信には JavaScript が必要です。フォームが使えない場合は上の連絡先をご利用ください。</p>
+  <p class="form-status" data-contact-status role="status" aria-live="polite">送信には JavaScript が必要です。フォームが使えない場合は下の Qiita・GitHub をご利用ください。</p>
 </form>
 
 <style>
@@ -47,7 +53,6 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: clamp(20px, 4vw, 32px);
   }
 
   .form-hidden {
@@ -83,9 +88,9 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid var(--line-strong);
-    border-radius: 10px;
-    background: var(--surface);
+    border: 1px solid var(--line-contrast);
+    border-radius: var(--radius-sm);
+    background: var(--ground);
     font-size: 16px;
     font-weight: 400;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -104,8 +109,34 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
     box-shadow: 0 0 0 3px var(--accent-tint);
   }
 
+  .form-guide {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  /* 未選択の「選択してください」は、入力済みの値と見分けられるよう薄くする */
+  select:invalid {
+    color: var(--ink-3);
+  }
+
+  option {
+    color: var(--ink);
+  }
+
+  /* 誤りのある欄は、枠の色だけでなく文でも知らせる。送信を試みるまでは出さない */
+  .field-error {
+    display: none;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--alert);
+  }
+
   .contact-form.was-validated :invalid {
-    border-color: var(--warn-ink);
+    border-color: var(--alert);
+  }
+
+  .contact-form.was-validated :invalid + .field-error {
+    display: block;
   }
 
   .form-actions {
@@ -135,11 +166,11 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
   }
 
   .form-status[data-state='success'] {
-    color: var(--ok-ink);
+    color: var(--accent);
   }
 
   .form-status[data-state='error'] {
-    color: var(--warn-ink);
+    color: var(--alert);
   }
 
   .form-status[data-state='pending'] {
@@ -168,10 +199,11 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
     contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
-      // 入力に誤りがある欄だけ枠の色を変えるため、送信を試みてから検証済みの印を付ける
+      // 入力に誤りがある欄だけ枠の色とエラー文を出すため、送信を試みてから検証済みの印を付ける
       contactForm.classList.add('was-validated');
+      updateInvalidState(contactForm);
       if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
+        contactForm.querySelector<HTMLElement>('input:invalid, select:invalid, textarea:invalid')?.focus();
         return;
       }
 
@@ -225,9 +257,22 @@ const endpoint = 'https://74lhuwdzmjjv6rfhk6auutx5gq0okeyl.lambda-url.ap-northea
       }
     });
 
+    contactForm.addEventListener('input', () => {
+      if (contactForm.classList.contains('was-validated')) {
+        updateInvalidState(contactForm);
+      }
+    });
+
     // preventDefault を登録した後にだけ送信を許可する。
     if (status) status.textContent = '';
     setSubmitting(submitButton, false);
+  }
+
+  // 読み上げソフトにも、どの欄に誤りがあるかを伝える
+  function updateInvalidState(contactForm: HTMLFormElement) {
+    contactForm.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[aria-describedby]').forEach((field) => {
+      field.setAttribute('aria-invalid', String(!field.validity.valid));
+    });
   }
 
   function setSubmitting(button: HTMLButtonElement | null, isSubmitting: boolean) {

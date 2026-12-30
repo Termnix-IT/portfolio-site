@@ -14,25 +14,30 @@ interface Props {
 const { src, alt, caption } = Astro.props;
 ---
 
-<figure class="zoomable">
-  <button type="button" class="zoom-trigger" aria-haspopup="dialog" data-zoom-open>
-    <Image src={src} alt={alt} widths={[480, 960, 1440]} sizes="(max-width: 1080px) 100vw, 1032px" />
-    <span class="sr-only">を拡大表示</span>
-  </button>
-  <figcaption>
-    <Icon name="zoom" size={14} />
-    {caption ? `${caption} · ` : ''}クリックで拡大
-  </figcaption>
+<div class="zoomable">
+  <figure>
+    <button type="button" class="zoom-trigger" aria-haspopup="dialog" data-zoom-open>
+      <Image src={src} alt={alt} widths={[480, 960, 1440]} sizes="(max-width: 1080px) 100vw, 1032px" />
+      <span class="sr-only">を拡大表示</span>
+    </button>
+    <figcaption>
+      {caption && <span>{caption}</span>}
+      <span class="zoom-note"><Icon name="zoom" size={16} />画像を押すと拡大します</span>
+    </figcaption>
+  </figure>
   <dialog class="zoom-dialog" aria-label={`${alt}（拡大表示）`}>
+    <p class="zoom-hint">図は上下左右に動かして見られます</p>
     <form method="dialog" class="zoom-close-form">
       <button type="submit" class="zoom-close" aria-label="閉じる"><Icon name="close" size={20} /></button>
     </form>
-    <Image src={src} alt={alt} widths={[1440, 2000]} sizes="95vw" loading="lazy" class="zoom-full" />
+    <div class="zoom-scroll" tabindex="0" role="group" aria-label="拡大した画像">
+      <Image src={src} alt={alt} widths={[1440, 2000]} sizes="(max-width: 760px) 1000px, 95vw" loading="lazy" class="zoom-full" />
+    </div>
   </dialog>
-</figure>
+</div>
 
 <style>
-  .zoomable {
+  figure {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -44,7 +49,7 @@ const { src, alt, caption } = Astro.props;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--ground);
     cursor: zoom-in;
   }
 
@@ -54,25 +59,41 @@ const { src, alt, caption } = Astro.props;
 
   figcaption {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 16px;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .zoom-note {
+    display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-3);
+    color: var(--ink-2);
+  }
+
+  .zoom-hint {
+    display: none;
+    position: absolute;
+    top: 18px;
+    left: 16px;
+    font-size: 14px;
+    color: var(--ink-2);
   }
 
   .zoom-dialog {
     width: min(96vw, 1600px);
     max-width: none;
     max-height: 94vh;
-    padding: 48px 16px 16px;
+    padding: 60px 16px 16px;
     border: none;
-    border-radius: var(--radius-lg);
-    background: var(--surface);
+    border-radius: var(--radius);
+    background: var(--ground);
   }
 
   .zoom-dialog::backdrop {
-    background: rgb(11 18 32 / 0.72);
+    background: rgb(12 26 32 / 0.72);
   }
 
   .zoom-close-form {
@@ -83,20 +104,38 @@ const { src, alt, caption } = Astro.props;
 
   .zoom-close {
     display: inline-flex;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     align-items: center;
     justify-content: center;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
+    border-radius: var(--radius-sm);
+    background: var(--ground);
     cursor: pointer;
   }
 
   .zoom-dialog :global(.zoom-full) {
     width: 100%;
-    max-height: calc(94vh - 72px);
+    max-height: calc(94vh - 80px);
     object-fit: contain;
+  }
+
+  /* 狭い画面では画面幅に縮めると図の文字が読めないため、大きいまま出して縦横に動かして見られるようにする */
+  @media (max-width: 760px) {
+    .zoom-hint {
+      display: block;
+    }
+
+    .zoom-scroll {
+      max-height: calc(94vh - 80px);
+      overflow: auto;
+    }
+
+    .zoom-dialog :global(.zoom-full) {
+      width: 1000px;
+      max-width: none;
+      max-height: none;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -115,12 +154,19 @@ const { src, alt, caption } = Astro.props;
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-zoom-open]').forEach((button) => {
-    const dialog = button.closest('figure')?.querySelector('dialog');
+    const dialog = button.closest('.zoomable')?.querySelector('dialog');
     if (!dialog) {
       return;
     }
 
-    button.addEventListener('click', () => dialog.showModal());
+    button.addEventListener('click', () => {
+      dialog.showModal();
+      // 狭い画面で図がはみ出すときは、左端の余白ではなく図の中央から見せる
+      const scroller = dialog.querySelector('.zoom-scroll');
+      if (scroller) {
+        scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+      }
+    });
     // 画像の外側（背景）をクリックしたら閉じる
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) {

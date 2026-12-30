@@ -2,7 +2,6 @@
 title: オンプレネットワーク構成図
 order: 1
 anchor: diagram-1
-category: on-premises
 status: 完成
 date: 2026年9月
 tags: [DMZ, VLAN, ACL, Zabbix, SNMP, Linux]

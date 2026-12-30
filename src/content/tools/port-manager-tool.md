@@ -2,7 +2,6 @@
 title: Port Manager Tool
 order: 3
 anchor: tool-3
-category: port management
 summary: 開発環境で起動したまま残っているサーバーや DB のポートを見つけ、確認・停止・登録・監視をひとつの画面で行える Windows 向けアプリです。
 tags: [Electron, JavaScript, PowerShell, electron-builder, GitHub Actions]
 repo: https://github.com/Termnix-IT/PortManagerTool

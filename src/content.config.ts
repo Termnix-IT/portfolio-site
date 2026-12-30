@@ -15,17 +15,16 @@ const tools = defineCollection({
     order: z.number(),
     // 旧ページの #tool-N へのリンクを保つためのアンカー
     anchor: z.string(),
-    category: z.string(),
     status: z.string().default('公開中'),
-    // 一覧のカードとホームの「代表作」に出す短い説明
+    // 一覧の行とホームの「代表作」に出す短い説明
     summary: z.string(),
     tags: z.array(z.string()),
     repo: z.url(),
     // GitHub Releases のタグ。リンク先は repo から組み立てる
     release: z.string().optional(),
-    // リリースがない場合などに「Releaseを見る」の代わりに出すリンク
+    // リリースがない場合などに「リリース」の代わりに出すリンク
     secondaryLink: link.optional(),
-    // 画面のスクリーンショット。1枚目はホームの「代表作」の画像にも使う
+    // 画面のスクリーンショット
     screenshots: z
       .array(z.object({ image: image(), alt: z.string(), caption: z.string().optional() }))
       .optional(),
@@ -41,7 +40,6 @@ const hobbies = defineCollection({
     title: z.string(),
     order: z.number(),
     anchor: z.string(),
-    category: z.string(),
     status: z.string().default('公開中'),
     tags: z.array(z.string()),
     site: z.url().optional(),
@@ -55,7 +53,7 @@ const publication = z.object({
   label: z.string(),
   description: z.string(),
   status: z.string(),
-  // 公開済みの記事やリポジトリの URL。あるときはリンクにし、状態の札を「公開済み」の色にする
+  // 公開済みの記事やリポジトリの URL。あるときはリンクにし、状態の点を塗りつぶして「公開済み」と分かるようにする
   href: z.url().optional(),
 });
 
@@ -67,7 +65,6 @@ const projects = defineCollection({
       title: z.string(),
       order: z.number(),
       anchor: z.string(),
-      category: z.string(),
       status: z.string(),
       // ホームの「代表作」に載せるときの短い説明
       summary: z.string().optional(),
@@ -79,7 +76,7 @@ const projects = defineCollection({
         .array(z.object({ image: image(), alt: z.string(), caption: z.string().optional() }))
         .optional(),
       featured: z.number().optional(),
-      // ホームの「代表作」の画像（16:10 に切り抜いて表示）。なければ構成図を使う
+      // ホームの「代表作」の画像（切り抜かずに全体を表示）。なければ構成図を使う
       thumbnail: z.object({ image: image(), alt: z.string() }).optional(),
     }),
 });
@@ -92,7 +89,6 @@ const diagrams = defineCollection({
       title: z.string(),
       order: z.number(),
       anchor: z.string(),
-      category: z.string(),
       status: z.string(),
       date: z.string(),
       tags: z.array(z.string()),
@@ -101,7 +97,7 @@ const diagrams = defineCollection({
     }),
 });
 
-// 現職・経歴・スキル・資格など、複数ページで使うプロフィール情報。配列の順がそのまま表示順になる
+// 現職・経歴・強み・資格など、複数ページで使うプロフィール情報。配列の順がそのまま表示順になる
 const profile = defineCollection({
   loader: file('./src/data/profile.yaml'),
   schema: z.object({
@@ -114,21 +110,13 @@ const profile = defineCollection({
       }),
     ),
     strengths: z.array(
-      z.object({ index: z.string(), title: z.string(), body: z.string() }),
+      z.object({ title: z.string(), body: z.string(), tags: z.array(z.string()) }),
     ),
     career: z.array(
       z.object({
         period: z.string(),
         current: z.boolean().default(false),
         title: z.string(),
-        body: z.string(),
-        tags: z.array(z.string()),
-      }),
-    ),
-    skills: z.array(
-      z.object({
-        title: z.string(),
-        category: z.string(),
         body: z.string(),
         tags: z.array(z.string()),
       }),

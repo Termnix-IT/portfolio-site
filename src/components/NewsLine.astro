@@ -1,0 +1,74 @@
+---
+// ホーム冒頭の下に置くお知らせの行。News の記録のいちばん新しい1件だけを出し、押すと News ページへ移る
+import Icon from './Icon.astro';
+import { formatDate, getUpdates, isoDate } from '../data/updates';
+
+const [latest] = await getUpdates();
+---
+
+{
+  latest && (
+    <a href="/news.html#log" class="news-line">
+      <span class="news-label">最新のお知らせ</span>
+      <time class="mono" datetime={isoDate(latest.date)}>
+        {formatDate(latest.date)}
+      </time>
+      <span class="news-text">{latest.text}</span>
+      <Icon name="arrow-right" size={16} />
+    </a>
+  )
+}
+
+<style>
+  .news-line {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 20px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .news-label {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  time {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .news-line :global(svg) {
+    color: var(--accent);
+    transition: transform 0.15s ease;
+  }
+
+  .news-line:hover .news-text,
+  .news-line:focus-visible .news-text {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .news-line:hover :global(svg),
+    .news-line:focus-visible :global(svg) {
+      transform: translateX(3px);
+    }
+  }
+
+  /* 狭い画面では、文を省略せずに2行目へ回す */
+  @media (max-width: 760px) {
+    .news-line {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .news-text {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>
